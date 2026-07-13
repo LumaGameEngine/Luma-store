@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload — Luma Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <!-- ===================================================== -->
+    <!-- UPLOAD -->
+    <!-- ===================================================== -->
+    
+    <section class="pt-32 pb-12 px-6 max-w-2xl mx-auto">
+        <h1 class="text-3xl font-bold text-white mb-8">📤 Upload New Product</h1>
+        
+        <form class="space-y-6" id="uploadForm">
+            <div>
+                <label class="text-sm text-[#948FAD] block mb-1">Product Title</label>
+                <input type="text" class="input" placeholder="My Awesome Product" required />
+            </div>
+            
+            <div>
+                <label class="text-sm text-[#948FAD] block mb-1">Category</label>
+                <select class="input">
+                    <option value="">Select a category</option>
+                    <option value="games">🎮 Games</option>
+                    <option value="assets">🎨 Assets</option>
+                    <option value="plugins">🔌 Plugins</option>
+                    <option value="scripts">📜 Scripts</option>
+                    <option value="templates">🧩 Templates</option>
+                    <option value="themes">🎨 Themes</option>
+                    <option value="shaders">✨ Shaders</option>
+                    <option value="audio">🎵 Audio</option>
+                </select>
+            </div>
+            
+            <div>
+                <label class="text-sm text-[#948FAD] block mb-1">Sub-Category</label>
+                <select class="input">
+                    <option value="">Select a sub-category</option>
+                    <option value="2d">2D</option>
+                    <option value="3d">3D</option>
+                    <option value="dl-v1">DL-V1</option>
+                    <option value="sprites">Sprites</option>
+                    <option value="characters">Characters</option>
+                    <option value="environments">Environments</option>
+                    <option value="props">Props</option>
+                </select>
+            </div>
+            
+            <div>
+                <label class="text-sm text-[#948FAD] block mb-1">Price ($)</label>
+                <input type="number" class="input" placeholder="14.99" min="0" step="0.01" />
+                <p class="text-xs text-[#948FAD] mt-1">Set to 0 for free products</p>
+            </div>
+            
+            <div>
+                <label class="text-sm text-[#948FAD] block mb-1">Description</label>
+                <textarea class="input" rows="5" placeholder="Describe your product..."></textarea>
+            </div>
+            
+            <div>
+                <label class="text-sm text-[#948FAD] block mb-1">Tags</label>
+                <input type="text" class="input" placeholder="DL-V1, Stylized, Fantasy" />
+                <p class="text-xs text-[#948FAD] mt-1">Separate tags with commas</p>
+            </div>
+            
+            <div>
+                <label class="text-sm text-[#948FAD] block mb-1">Thumbnail</label>
+                <div class="border-2 border-dashed border-[#241B3F] rounded-xl p-8 text-center">
+                    <i class="fas fa-cloud-upload-alt text-3xl text-[#948FAD] mb-3"></i>
+                    <p class="text-sm text-[#948FAD]">Drag & drop or click to upload</p>
+                    <p class="text-xs text-[#948FAD] mt-1">PNG, JPG, WEBP (Max 5MB)</p>
+                </div>
+            </div>
+            
+            <div>
+                <label class="text-sm text-[#948FAD] block mb-1">Product File</label>
+                <div class="border-2 border-dashed border-[#241B3F] rounded-xl p-8 text-center">
+                    <i class="fas fa-file-archive text-3xl text-[#948FAD] mb-3"></i>
+                    <p class="text-sm text-[#948FAD]">Upload your product package</p>
+                    <p class="text-xs text-[#948FAD] mt-1">ZIP, LUMA (Max 500MB)</p>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-primary w-full py-4">
+                <i class="fas fa-upload mr-2"></i> Publish Product
+            </button>
+        </form>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="/assets/js/app.js"></script>
+    <script>
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Product uploaded successfully! (Demo)');
+            window.location.href = '/pages/creator/dashboard/index.html';
+        });
+    </script>
+
+</body>
+</html>

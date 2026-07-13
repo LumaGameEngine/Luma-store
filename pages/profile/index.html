@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile — Luma Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <!-- ===================================================== -->
+    <!-- PROFILE -->
+    <!-- ===================================================== -->
+    
+    <section class="pt-32 pb-12 px-6 max-w-4xl mx-auto">
+        <div class="card p-8">
+            <div class="flex items-center gap-6">
+                <div class="w-24 h-24 rounded-full bg-gradient-to-br from-[#FF2A85] to-[#A127FF] flex items-center justify-center text-3xl text-white font-bold">
+                    U
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-white" id="profileName">User</h1>
+                    <p class="text-[#948FAD]" id="profileEmail">user@example.com</p>
+                    <div class="flex gap-4 mt-2">
+                        <span class="text-sm text-[#948FAD]"><i class="fas fa-calendar-alt mr-1"></i> Joined: 2026</span>
+                        <span class="text-sm text-[#948FAD]"><i class="fas fa-box mr-1"></i> Products: 0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 pt-8 border-t border-[#241B3F]">
+                <div class="text-center p-4 rounded-xl bg-[#130F22] border border-[#241B3F]">
+                    <p class="text-2xl font-bold text-white">0</p>
+                    <p class="text-sm text-[#948FAD]">Products</p>
+                </div>
+                <div class="text-center p-4 rounded-xl bg-[#130F22] border border-[#241B3F]">
+                    <p class="text-2xl font-bold text-white">0</p>
+                    <p class="text-sm text-[#948FAD]">Downloads</p>
+                </div>
+                <div class="text-center p-4 rounded-xl bg-[#130F22] border border-[#241B3F]">
+                    <p class="text-2xl font-bold text-white">0</p>
+                    <p class="text-sm text-[#948FAD]">Followers</p>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-[#241B3F] flex gap-4">
+                <a href="/pages/creator/dashboard/index.html" class="btn-primary">Creator Dashboard</a>
+                <button onclick="logout()" class="btn-danger">Sign Out</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="/assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('luma_user') || '{"displayName":"User","email":"user@example.com"}');
+            document.getElementById('profileName').textContent = user.displayName || 'User';
+            document.getElementById('profileEmail').textContent = user.email || 'user@example.com';
+        });
+        
+        function logout() {
+            localStorage.removeItem('luma_user');
+            window.location.href = '/pages/login/index.html';
+        }
+    </script>
+
+</body>
+</html>

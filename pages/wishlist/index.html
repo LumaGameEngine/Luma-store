@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist — Luma Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <!-- ===================================================== -->
+    <!-- WISHLIST -->
+    <!-- ===================================================== -->
+    
+    <section class="pt-32 pb-12 px-6 max-w-7xl mx-auto">
+        <h1 class="text-3xl font-bold text-white mb-8">❤️ Your Wishlist</h1>
+        
+        <div id="wishlistContainer">
+            <!-- Loaded by JS -->
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="/assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('wishlistContainer');
+            const wishlistItems = LumaStore.getWishlist();
+            
+            if (wishlistItems.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-20">
+                        <i class="fas fa-heart text-6xl text-[#948FAD] mb-4"></i>
+                        <h2 class="text-2xl font-bold text-white">Your wishlist is empty</h2>
+                        <p class="text-[#948FAD] mt-2">Save your favorite products here!</p>
+                        <a href="/pages/browse/index.html" class="btn-primary mt-6 inline-block">Browse Products</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            const products = wishlistItems.map(id => LumaStore.products.find(p => p.id === id)).filter(Boolean);
+            
+            container.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    ${products.map(product => `
+                        <div class="card">
+                            <img src="${product.thumbnail}" alt="${product.title}" class="w-full aspect-video object-cover bg-[#130F22]" />
+                            <div class="card-body">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h3 class="font-bold text-white text-sm truncate">${product.title}</h3>
+                                        <p class="text-xs text-[#948FAD]">by ${product.creator}</p>
+                                    </div>
+                                    <span class="badge ${product.free ? 'badge-free' : 'badge-paid'}">
+                                        ${product.free ? 'Free' : '$' + product.price.toFixed(2)}
+                                    </span>
+                                </div>
+                                <div class="flex gap-2 mt-3">
+                                    <a href="/pages/product/index.html?id=${product.id}" class="btn-primary flex-1 text-center text-sm">View</a>
+                                    <button onclick="LumaStore.removeFromWishlist('${product.id}'); location.reload();" class="btn-secondary px-4 text-sm">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        });
+    </script>
+
+</body>
+</html>

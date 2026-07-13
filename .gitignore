@@ -1,0 +1,41 @@
+# Node
+node_modules/
+
+# Firebase
+.firebase/
+firebase-debug.log
+
+# Environment
+.env
+.env.local
+
+# Build
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+
+# Linux
+*~
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Logs
+*.log
+
+# Download cache
+downloads/
+
+# Temporary files
+tmp/
+temp/
+
+# System files
+*.swp
+*.swo

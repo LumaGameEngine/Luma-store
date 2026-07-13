@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search — Luma Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <!-- ===================================================== -->
+    <!-- SEARCH RESULTS -->
+    <!-- ===================================================== -->
+    
+    <section class="pt-32 pb-8 px-6 max-w-7xl mx-auto">
+        <div class="flex items-center gap-4">
+            <a href="/pages/home/index.html" class="text-[#948FAD] hover:text-white transition-colors">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+            <h1 class="text-3xl font-bold text-white">Search Results</h1>
+        </div>
+        <p class="text-[#948FAD] mt-2" id="searchQuery">Results for: ""</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- RESULTS -->
+    <!-- ===================================================== -->
+    
+    <section class="px-6 pb-24 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="searchResults">
+            <!-- Loaded by JS -->
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="/assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q') || '';
+            
+            document.getElementById('searchQuery').textContent = `Results for: "${query}"`;
+            
+            const results = LumaStore.searchProducts(query);
+            const container = document.getElementById('searchResults');
+            
+            if (results.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-20">
+                        <i class="fas fa-search text-6xl text-[#948FAD] mb-4"></i>
+                        <h2 class="text-2xl font-bold text-white">No Results Found</h2>
+                        <p class="text-[#948FAD] mt-2">Try different keywords or browse our categories.</p>
+                        <a href="/pages/browse/index.html" class="btn-primary mt-6 inline-block">Browse Products</a>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = results.map(product => `
+                    <div class="card">
+                        <img src="${product.thumbnail}" alt="${product.title}" class="w-full aspect-video object-cover bg-[#130F22]" />
+                        <div class="card-body">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <h3 class="font-bold text-white text-sm truncate">${product.title}</h3>
+                                    <p class="text-xs text-[#948FAD]">by ${product.creator}</p>
+                                </div>
+                                <span class="badge ${product.free ? 'badge-free' : 'badge-paid'}">
+                                    ${product.free ? 'Free' : '$' + product.price.toFixed(2)}
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-2 mt-2 text-xs text-[#948FAD]">
+                                <span><i class="fas fa-star text-yellow-500"></i> ${product.rating}</span>
+                                <span><i class="fas fa-download"></i> ${product.downloads}</span>
+                            </div>
+                            <a href="/pages/product/index.html?id=${product.id}" class="btn-primary w-full mt-3 text-center block text-sm">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        });
+    </script>
+
+</body>
+</html>

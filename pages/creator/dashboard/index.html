@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Dashboard — Luma Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <!-- ===================================================== -->
+    <!-- DASHBOARD -->
+    <!-- ===================================================== -->
+    
+    <section class="pt-32 pb-12 px-6 max-w-7xl mx-auto">
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-white">Creator Dashboard</h1>
+                <p class="text-[#948FAD] mt-1">Manage your products and earnings</p>
+            </div>
+            <a href="/pages/creator/upload/index.html" class="btn-primary">
+                <i class="fas fa-plus mr-2"></i> New Product
+            </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="card p-6">
+                <p class="text-sm text-[#948FAD]">Total Products</p>
+                <p class="text-2xl font-bold text-white">12</p>
+            </div>
+            <div class="card p-6">
+                <p class="text-sm text-[#948FAD]">Total Sales</p>
+                <p class="text-2xl font-bold text-white">$1,248.50</p>
+            </div>
+            <div class="card p-6">
+                <p class="text-sm text-[#948FAD]">Downloads</p>
+                <p class="text-2xl font-bold text-white">1,284</p>
+            </div>
+            <div class="card p-6">
+                <p class="text-sm text-[#948FAD]">Followers</p>
+                <p class="text-2xl font-bold text-white">127</p>
+            </div>
+        </div>
+
+        <!-- Products -->
+        <h2 class="text-xl font-bold text-white mb-4">Your Products</h2>
+        <div class="space-y-4">
+            <div class="card p-4 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <img src="/assets/images/products/floating-islands.jpg" alt="Product" class="w-16 h-16 object-cover rounded-lg" />
+                    <div>
+                        <h4 class="font-bold text-white">Floating Islands Pack</h4>
+                        <p class="text-sm text-[#948FAD]">Assets • $14.99 • 234 downloads</p>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <a href="/pages/creator/analytics/index.html" class="btn-secondary text-sm">Analytics</a>
+                    <a href="/pages/creator/settings/index.html" class="btn-secondary text-sm">Edit</a>
+                </div>
+            </div>
+            <div class="card p-4 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <img src="/assets/images/products/dl-shaders.jpg" alt="Product" class="w-16 h-16 object-cover rounded-lg" />
+                    <div>
+                        <h4 class="font-bold text-white">DL-V1 Shader Pack</h4>
+                        <p class="text-sm text-[#948FAD]">Shaders • Free • 512 downloads</p>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <a href="/pages/creator/analytics/index.html" class="btn-secondary text-sm">Analytics</a>
+                    <a href="/pages/creator/settings/index.html" class="btn-secondary text-sm">Edit</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="/assets/js/app.js"></script>
+</body>
+</html>

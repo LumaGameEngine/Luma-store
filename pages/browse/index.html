@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse — Luma Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <!-- ===================================================== -->
+    <!-- BROWSE HEADER -->
+    <!-- ===================================================== -->
+    
+    <section class="pt-32 pb-8 px-6 max-w-7xl mx-auto">
+        <h1 class="text-3xl font-bold text-white">Browse Products</h1>
+        <p class="text-[#948FAD] mt-1">Discover games, assets, plugins, and more.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- FILTERS -->
+    <!-- ===================================================== -->
+    
+    <section class="px-6 max-w-7xl mx-auto pb-8">
+        <div class="flex flex-wrap gap-3">
+            <button class="filter-btn px-4 py-2 rounded-xl bg-[#FF2A85]/20 text-[#FF2A85] border border-[#FF2A85]/30 text-sm font-medium transition-all duration-300" data-category="all">All</button>
+            <button class="filter-btn px-4 py-2 rounded-xl bg-[#130F22] text-[#948FAD] border border-[#241B3F] text-sm font-medium hover:text-white hover:border-[#FF2A85]/30 transition-all duration-300" data-category="games">🎮 Games</button>
+            <button class="filter-btn px-4 py-2 rounded-xl bg-[#130F22] text-[#948FAD] border border-[#241B3F] text-sm font-medium hover:text-white hover:border-[#FF2A85]/30 transition-all duration-300" data-category="assets">🎨 Assets</button>
+            <button class="filter-btn px-4 py-2 rounded-xl bg-[#130F22] text-[#948FAD] border border-[#241B3F] text-sm font-medium hover:text-white hover:border-[#FF2A85]/30 transition-all duration-300" data-category="plugins">🔌 Plugins</button>
+            <button class="filter-btn px-4 py-2 rounded-xl bg-[#130F22] text-[#948FAD] border border-[#241B3F] text-sm font-medium hover:text-white hover:border-[#FF2A85]/30 transition-all duration-300" data-category="scripts">📜 Scripts</button>
+            <button class="filter-btn px-4 py-2 rounded-xl bg-[#130F22] text-[#948FAD] border border-[#241B3F] text-sm font-medium hover:text-white hover:border-[#FF2A85]/30 transition-all duration-300" data-category="templates">🧩 Templates</button>
+            <button class="filter-btn px-4 py-2 rounded-xl bg-[#130F22] text-[#948FAD] border border-[#241B3F] text-sm font-medium hover:text-white hover:border-[#FF2A85]/30 transition-all duration-300" data-category="audio">🎵 Audio</button>
+            <button class="filter-btn px-4 py-2 rounded-xl bg-[#130F22] text-[#948FAD] border border-[#241B3F] text-sm font-medium hover:text-white hover:border-[#FF2A85]/30 transition-all duration-300" data-category="shaders">✨ Shaders</button>
+            <button class="filter-btn px-4 py-2 rounded-xl bg-[#130F22] text-[#948FAD] border border-[#241B3F] text-sm font-medium hover:text-white hover:border-[#FF2A85]/30 transition-all duration-300" data-category="themes">🎨 Themes</button>
+        </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PRODUCTS GRID -->
+    <!-- ===================================================== -->
+    
+    <section class="px-6 pb-24 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="productsGrid">
+            <!-- Loaded by JS -->
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="/assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const grid = document.getElementById('productsGrid');
+            
+            function renderProducts(products) {
+                grid.innerHTML = products.map(product => `
+                    <div class="card">
+                        <img src="${product.thumbnail}" alt="${product.title}" class="w-full aspect-video object-cover bg-[#130F22]" />
+                        <div class="card-body">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <h3 class="font-bold text-white text-sm truncate">${product.title}</h3>
+                                    <p class="text-xs text-[#948FAD]">by ${product.creator}</p>
+                                </div>
+                                <span class="badge ${product.free ? 'badge-free' : 'badge-paid'}">
+                                    ${product.free ? 'Free' : '$' + product.price.toFixed(2)}
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-2 mt-2 text-xs text-[#948FAD]">
+                                <span><i class="fas fa-star text-yellow-500"></i> ${product.rating}</span>
+                                <span><i class="fas fa-download"></i> ${product.downloads}</span>
+                            </div>
+                            <a href="/pages/product/index.html?id=${product.id}" class="btn-primary w-full mt-3 text-center block text-sm">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Initial render
+            if (LumaStore.products) {
+                renderProducts(LumaStore.products);
+            }
+
+            // Category filters
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const category = this.dataset.category;
+                    
+                    // Update button styles
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('bg-[#FF2A85]/20', 'text-[#FF2A85]', 'border-[#FF2A85]/30');
+                        b.classList.add('bg-[#130F22]', 'text-[#948FAD]', 'border-[#241B3F]');
+                    });
+                    this.classList.remove('bg-[#130F22]', 'text-[#948FAD]', 'border-[#241B3F]');
+                    this.classList.add('bg-[#FF2A85]/20', 'text-[#FF2A85]', 'border-[#FF2A85]/30');
+                    
+                    // Filter products
+                    if (category === 'all') {
+                        renderProducts(LumaStore.products);
+                    } else {
+                        const filtered = LumaStore.products.filter(p => p.category === category);
+                        renderProducts(filtered);
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

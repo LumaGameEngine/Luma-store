@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — Luma Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <!-- ===================================================== -->
+    <!-- CHECKOUT -->
+    <!-- ===================================================== -->
+    
+    <section class="pt-32 pb-12 px-6 max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-white mb-8">📦 Checkout</h1>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Form -->
+            <div class="md:col-span-2 space-y-6">
+                <div class="card p-6">
+                    <h2 class="text-lg font-bold text-white mb-4">Shipping Information</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-sm text-[#948FAD] block mb-1">Full Name</label>
+                            <input type="text" class="input" placeholder="Jane Doe" />
+                        </div>
+                        <div>
+                            <label class="text-sm text-[#948FAD] block mb-1">Email</label>
+                            <input type="email" class="input" placeholder="you@example.com" />
+                        </div>
+                        <div>
+                            <label class="text-sm text-[#948FAD] block mb-1">Address</label>
+                            <input type="text" class="input" placeholder="123 Main St" />
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-sm text-[#948FAD] block mb-1">City</label>
+                                <input type="text" class="input" placeholder="City" />
+                            </div>
+                            <div>
+                                <label class="text-sm text-[#948FAD] block mb-1">Postal Code</label>
+                                <input type="text" class="input" placeholder="12345" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card p-6">
+                    <h2 class="text-lg font-bold text-white mb-4">Payment Method</h2>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-[#241B3F] cursor-pointer hover:border-[#FF2A85]/30 transition-all">
+                            <input type="radio" name="payment" value="paypal" checked />
+                            <i class="fab fa-paypal text-xl text-[#FF2A85]"></i>
+                            <span class="text-white">PayPal</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-[#241B3F] cursor-pointer hover:border-[#FF2A85]/30 transition-all">
+                            <input type="radio" name="payment" value="stripe" />
+                            <i class="fas fa-credit-card text-xl text-[#A127FF]"></i>
+                            <span class="text-white">Credit Card (Stripe)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="md:col-span-1">
+                <div class="card p-6 sticky top-24">
+                    <h2 class="text-lg font-bold text-white mb-4">Order Summary</h2>
+                    <div id="checkoutItems" class="space-y-3">
+                        <!-- Loaded by JS -->
+                    </div>
+                    <div class="border-t border-[#241B3F] mt-4 pt-4">
+                        <div class="flex justify-between text-white font-bold text-lg">
+                            <span>Total</span>
+                            <span id="checkoutTotal">$0.00</span>
+                        </div>
+                    </div>
+                    <button onclick="processCheckout()" class="btn-primary w-full mt-4">
+                        <i class="fas fa-lock mr-2"></i> Complete Order
+                    </button>
+                    <p class="text-xs text-[#948FAD] text-center mt-3">
+                        <i class="fas fa-shield-alt mr-1"></i> Secured by Stripe
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="/assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartItems = LumaStore.getCart();
+            const products = cartItems.map(id => LumaStore.products.find(p => p.id === id)).filter(Boolean);
+            const total = products.reduce((sum, p) => sum + p.price, 0);
+            
+            const container = document.getElementById('checkoutItems');
+            container.innerHTML = products.map(product => `
+                <div class="flex items-center gap-3">
+                    <img src="${product.thumbnail}" alt="${product.title}" class="w-12 h-12 object-cover rounded-lg" />
+                    <div class="flex-1">
+                        <p class="text-sm text-white font-medium truncate">${product.title}</p>
+                        <p class="text-xs text-[#948FAD]">${product.free ? 'Free' : '$' + product.price.toFixed(2)}</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('checkoutTotal').textContent = total === 0 ? 'Free' : '$' + total.toFixed(2);
+        });
+        
+        function processCheckout() {
+            alert('✅ Order placed successfully! (Demo)');
+            localStorage.removeItem('luma_cart');
+            window.location.href = '/pages/library/index.html';
+        }
+    </script>
+
+</body>
+</html>
