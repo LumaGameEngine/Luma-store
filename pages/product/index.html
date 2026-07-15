@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product — Luma Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <!-- ===================================================== -->
+    <!-- PRODUCT DETAIL -->
+    <!-- ===================================================== -->
+    
+    <section class="max-w-6xl mx-auto px-6 pt-32 pb-12" id="productContainer">
+        <!-- Loaded by JavaScript -->
+    </section>
+
+    <div id="footer"></div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "/assets/js/app.js": "/assets/js/app.js"
+        }
+    }
+    </script>
+    <script type="module">
+        import { loadNavbar, loadFooter, getProduct, addToCart, addToWishlist, getWishlist, getCart } from '/assets/js/app.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadNavbar('#navbar');
+            await loadFooter('#footer');
+            renderProduct();
+        });
+
+        function renderProduct() {
+            const container = document.getElementById('productContainer');
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get('id');
+            
+            if (!productId) {
+                container.innerHTML = `<p class="text-[#948FAD]">Product not found.</p>`;
+                return;
+            }
+
+            const product = getProduct(productId);
+            if (!product) {
+                container.innerHTML = `<p class="text-[#948FAD]">Product not found.</p>`;
+                return;
+            }
+
+            const inWishlist = getWishlist().includes(product.id);
+            const inCart = getCart().includes(product.id);
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Image -->
+                    <div class="glass rounded-2xl overflow-hidden border border-[#241B3F]/30">
+                        <img src="${product.thumbnail}" alt="${product.title}" class="w-full aspect-square object-cover" />
+                    </div>
+                    
+                    <!-- Info -->
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex items-start justify-between">
+                                <h1 class="text-3xl font-bold text-white">${product.title}</h1>
+                                <span class="badge ${product.free ? 'badge-free' : 'badge-paid'} text-sm">
+                                    ${product.free ? 'Free' : '$' + product.price.toFixed(2)}
+                                </span>
+                            </div>
+                            <p class="text-[#948FAD]">by ${product.creator}</p>
+                            <div class="flex items-center gap-4 mt-2 text-sm text-[#948FAD]">
+                                <span><i class="fas fa-star text-yellow-500"></i> ${product.rating}</span>
+                                <span><i class="fas fa-download"></i> ${product.downloads}</span>
+                            </div>
+                        </div>
+
+                        <p class="text-[#948FAD]">${product.description}</p>
+
+                        <div class="flex flex-wrap gap-2">
+                            ${product.tags.map(tag => `<span class="badge badge-new">#${tag}</span>`).join('')}
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button onclick="handleAddToCart('${product.id}')" class="btn btn-primary flex-1">
+                                ${inCart ? 'Already in Cart' : 'Add to Cart'}
+                            </button>
+                            <button onclick="handleWishlist('${product.id}')" class="btn btn-secondary px-6">
+                                <i class="fas fa-heart ${inWishlist ? 'text-[#FF2A85]' : ''}"></i>
+                            </button>
+                        </div>
+
+                        <div class="glass p-4 rounded-xl border border-[#241B3F]/30 text-sm text-[#948FAD]">
+                            <p><i class="fas fa-check-circle text-[#22c55e]"></i> Secure checkout</p>
+                            <p><i class="fas fa-download"></i> Instant download after purchase</p>
+                            <p><i class="fas fa-undo"></i> 30-day refund policy</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews (mock) -->
+                <div class="mt-12">
+                    <h2 class="text-2xl font-bold text-white mb-4">Reviews</h2>
+                    <div class="space-y-4">
+                        <div class="glass p-4 rounded-xl border border-[#241B3F]/30">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white">GamerPro</span>
+                                <span class="text-yellow-500">★★★★★</span>
+                            </div>
+                            <p class="text-[#948FAD] text-sm mt-1">Amazing product! Works perfectly with Luma Engine.</p>
+                        </div>
+                        <div class="glass p-4 rounded-xl border border-[#241B3F]/30">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white">DevMaster</span>
+                                <span class="text-yellow-500">★★★★☆</span>
+                            </div>
+                            <p class="text-[#948FAD] text-sm mt-1">Great quality, but could use more documentation.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Global handlers for inline clicks
+        window.handleAddToCart = (id) => {
+            addToCart(id);
+            alert('Added to cart!');
+            renderProduct(); // re-render to update button state
+        };
+
+        window.handleWishlist = (id) => {
+            const wishlist = getWishlist();
+            if (wishlist.includes(id)) {
+                removeFromWishlist(id);
+            } else {
+                addToWishlist(id);
+            }
+            renderProduct();
+        };
+    </script>
+</body>
+</html>

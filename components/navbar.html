@@ -1,0 +1,282 @@
+<!-- components/navbar.html -->
+<nav class="navbar">
+    <div class="container">
+        <!-- Logo -->
+        <a href="/" class="logo">
+            <span class="icon">L</span>
+            LumaStore
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="nav-links">
+            <a href="/pages/browse/index.html">Browse</a>
+            <a href="/pages/library/index.html">Library</a>
+            
+            <!-- Search Bar -->
+            <div class="search">
+                <i class="fas fa-search icon"></i>
+                <input type="text" id="searchInput" placeholder="Search products..." />
+            </div>
+        </div>
+
+        <!-- Right Side -->
+        <div class="right">
+            <!-- Wishlist -->
+            <a href="/pages/wishlist/index.html" class="icon-btn">
+                <i class="fas fa-heart"></i>
+                <span class="badge wishlist">0</span>
+            </a>
+            
+            <!-- Cart -->
+            <a href="/pages/cart/index.html" class="icon-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="badge cart">0</span>
+            </a>
+            
+            <!-- Sign In (Desktop) -->
+            <a href="/pages/login/index.html" class="btn btn-primary btn-sm hide-mobile">
+                Sign In
+            </a>
+            
+            <!-- Mobile Hamburger -->
+            <button class="mobile-toggle" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu (hidden by default) -->
+    <div class="mobile-menu">
+        <a href="/pages/browse/index.html">Browse</a>
+        <a href="/pages/library/index.html">Library</a>
+        <a href="/pages/wishlist/index.html">Wishlist</a>
+        <a href="/pages/cart/index.html">Cart</a>
+        <a href="/pages/login/index.html" class="btn btn-primary btn-sm" style="width:100%;text-align:center;margin-top:8px;">
+            Sign In
+        </a>
+        <div class="search" style="margin-top:12px;">
+            <i class="fas fa-search icon"></i>
+            <input type="text" id="mobileSearchInput" placeholder="Search..." />
+        </div>
+    </div>
+</nav>
+
+<!-- Inline CSS for navbar-specific styles -->
+<style>
+/* Navbar specific styles (complementing main.css) */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: rgba(11, 8, 19, 0.8);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(36, 27, 63, 0.3);
+}
+
+.navbar .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: white;
+}
+
+.navbar .logo .icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--luma-pink), var(--luma-purple));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.navbar .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.navbar .nav-links a {
+    color: var(--luma-text-muted);
+    transition: color var(--transition-fast);
+    font-size: 14px;
+}
+
+.navbar .nav-links a:hover {
+    color: white;
+}
+
+.navbar .nav-links .search {
+    position: relative;
+}
+
+.navbar .nav-links .search input {
+    background: rgba(19, 15, 34, 0.6);
+    border: 1px solid rgba(36, 27, 63, 0.3);
+    border-radius: var(--radius-full);
+    padding: 8px 16px 8px 38px;
+    color: white;
+    font-size: 13px;
+    width: 180px;
+    transition: all var(--transition-base);
+}
+
+.navbar .nav-links .search input:focus {
+    width: 260px;
+    border-color: rgba(255, 42, 133, 0.4);
+    outline: none;
+    box-shadow: 0 0 20px rgba(255, 42, 133, 0.05);
+}
+
+.navbar .nav-links .search input::placeholder {
+    color: var(--luma-text-muted);
+}
+
+.navbar .nav-links .search .icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--luma-text-muted);
+    font-size: 14px;
+}
+
+.navbar .right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.navbar .right .icon-btn {
+    position: relative;
+    color: var(--luma-text-muted);
+    transition: color var(--transition-fast);
+    font-size: 18px;
+    padding: 4px;
+}
+
+.navbar .right .icon-btn:hover {
+    color: white;
+}
+
+.navbar .right .icon-btn .badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    font-size: 9px;
+    padding: 2px 6px;
+    min-width: 18px;
+    height: 18px;
+    border-radius: var(--radius-full);
+}
+
+.navbar .right .icon-btn .badge.cart {
+    background: var(--luma-pink);
+    color: white;
+}
+
+.navbar .right .icon-btn .badge.wishlist {
+    background: var(--luma-purple);
+    color: white;
+}
+
+.navbar .mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--luma-text-muted);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.navbar .mobile-toggle:hover {
+    color: white;
+}
+
+.navbar .mobile-menu {
+    display: none;
+    padding: 16px 24px;
+    background: rgba(11, 8, 19, 0.95);
+    border-top: 1px solid rgba(36, 27, 63, 0.3);
+}
+
+.navbar .mobile-menu.open {
+    display: block;
+}
+
+.navbar .mobile-menu a {
+    display: block;
+    padding: 10px 0;
+    color: var(--luma-text-muted);
+    border-bottom: 1px solid rgba(36, 27, 63, 0.1);
+    transition: color var(--transition-fast);
+}
+
+.navbar .mobile-menu a:hover {
+    color: white;
+}
+
+.navbar .mobile-menu .search {
+    position: relative;
+    margin-top: 12px;
+}
+
+.navbar .mobile-menu .search input {
+    width: 100%;
+    background: rgba(19, 15, 34, 0.6);
+    border: 1px solid rgba(36, 27, 63, 0.3);
+    border-radius: var(--radius-full);
+    padding: 10px 16px 10px 38px;
+    color: white;
+    font-size: 14px;
+}
+
+.navbar .mobile-menu .search input::placeholder {
+    color: var(--luma-text-muted);
+}
+
+.navbar .mobile-menu .search .icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--luma-text-muted);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar .nav-links {
+        display: none;
+    }
+    
+    .navbar .mobile-toggle {
+        display: block;
+    }
+    
+    .navbar .right .hide-mobile {
+        display: none;
+    }
+}
+
+@media (min-width: 769px) {
+    .navbar .mobile-menu {
+        display: none !important;
+    }
+}
+</style>

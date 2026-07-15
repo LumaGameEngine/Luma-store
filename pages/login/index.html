@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — Luma Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <!-- ===================================================== -->
+    <!-- LOGIN FORM -->
+    <!-- ===================================================== -->
+    
+    <section class="min-h-[80vh] flex items-center justify-center px-6 pt-32 pb-12">
+        <div class="w-full max-w-md">
+            <div class="glass p-8 rounded-2xl border border-[#241B3F]/30">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FF2A85] to-[#A127FF] flex items-center justify-center text-2xl text-white mx-auto mb-4">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-white">Welcome Back</h1>
+                    <p class="text-sm text-[#948FAD] mt-1">Sign in to your Luma Store account</p>
+                </div>
+
+                <!-- Email/Password Form -->
+                <form id="loginForm" class="space-y-4">
+                    <div>
+                        <label class="text-sm text-[#948FAD] block mb-1">Email</label>
+                        <input type="email" id="email" class="input" placeholder="you@example.com" required />
+                    </div>
+                    <div>
+                        <label class="text-sm text-[#948FAD] block mb-1">Password</label>
+                        <input type="password" id="password" class="input" placeholder="••••••••" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full">Sign In</button>
+                </form>
+
+                <!-- Divider -->
+                <div class="relative my-6">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-[#2A2A4A]"></div>
+                    </div>
+                    <div class="relative flex justify-center text-xs uppercase">
+                        <span class="bg-[#1A1A2E] px-2 text-[#948FAD]">Or continue with</span>
+                    </div>
+                </div>
+
+                <!-- Google Button -->
+                <button id="googleLoginBtn" class="w-full bg-[#4285F4] hover:bg-[#3367D6] text-white font-medium py-2.5 px-4 rounded-lg transition duration-200 flex items-center justify-center gap-2">
+                    <i class="fab fa-google"></i> Sign in with Google
+                </button>
+
+                <div class="mt-6 text-center text-sm text-[#948FAD]">
+                    Don't have an account? <a href="/pages/register/index.html" class="text-[#FF2A85] hover:text-white transition-colors">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "/assets/js/app.js": "/assets/js/app.js"
+        }
+    }
+    </script>
+    <script type="module">
+        import { loadNavbar, loadFooter } from '/assets/js/app.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadNavbar('#navbar');
+            await loadFooter('#footer');
+
+            // Mock login handler
+            const form = document.getElementById('loginForm');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                console.log('Login attempt:', { email, password });
+                // Mock: redirect to home
+                alert('Demo: Logged in as ' + email);
+                window.location.href = '/';
+            });
+
+            // Mock Google login
+            document.getElementById('googleLoginBtn').addEventListener('click', () => {
+                alert('Demo: Google sign-in clicked');
+                window.location.href = '/';
+            });
+        });
+    </script>
+</body>
+</html>

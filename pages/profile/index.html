@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile — Luma Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <!-- ===================================================== -->
+    <!-- PROFILE PAGE -->
+    <!-- ===================================================== -->
+    
+    <section class="max-w-4xl mx-auto px-6 pt-32 pb-12">
+        <div class="glass p-8 rounded-2xl border border-[#241B3F]/30">
+            <!-- User Info -->
+            <div class="flex items-center gap-6 mb-8">
+                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-[#FF2A85] to-[#A127FF] flex items-center justify-center text-3xl text-white">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-white">John Doe</h1>
+                    <p class="text-[#948FAD]">john@example.com</p>
+                    <p class="text-sm text-[#948FAD]">Member since Jan 2025</p>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex gap-4 border-b border-[#241B3F]/30 mb-6">
+                <button class="tab-btn active" data-tab="library">Library</button>
+                <button class="tab-btn" data-tab="orders">Orders</button>
+                <button class="tab-btn" data-tab="settings">Settings</button>
+            </div>
+
+            <!-- Tab Content -->
+            <div id="tabContent">
+                <!-- Library -->
+                <div id="libraryTab" class="tab-pane active">
+                    <h2 class="text-xl font-bold text-white mb-4">📚 My Library</h2>
+                    <div class="product-grid" id="libraryGrid">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Orders (hidden by default) -->
+                <div id="ordersTab" class="tab-pane hidden">
+                    <h2 class="text-xl font-bold text-white mb-4">📦 Order History</h2>
+                    <div id="ordersList">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Settings (hidden by default) -->
+                <div id="settingsTab" class="tab-pane hidden">
+                    <h2 class="text-xl font-bold text-white mb-4">⚙️ Settings</h2>
+                    <form id="settingsForm" class="space-y-4">
+                        <div>
+                            <label class="text-sm text-[#948FAD] block mb-1">Display Name</label>
+                            <input type="text" id="displayName" class="input" value="John Doe" />
+                        </div>
+                        <div>
+                            <label class="text-sm text-[#948FAD] block mb-1">Email</label>
+                            <input type="email" id="email" class="input" value="john@example.com" disabled />
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "/assets/js/app.js": "/assets/js/app.js"
+        }
+    }
+    </script>
+    <script type="module">
+        import { loadNavbar, loadFooter, getProduct, products } from '/assets/js/app.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadNavbar('#navbar');
+            await loadFooter('#footer');
+            renderLibrary();
+            renderOrders();
+            setupTabs();
+        });
+
+        function renderLibrary() {
+            const container = document.getElementById('libraryGrid');
+            // Mock: first 4 products as "owned"
+            const owned = products.slice(0, 4);
+            container.innerHTML = owned.map(p => `
+                <div class="product-card">
+                    <div class="thumbnail">
+                        <img src="${p.thumbnail}" alt="${p.title}" loading="lazy" />
+                        <span class="badge ${p.free ? 'badge-free' : 'badge-paid'}">
+                            ${p.free ? 'Free' : '$' + p.price.toFixed(2)}
+                        </span>
+                    </div>
+                    <div class="info">
+                        <div class="title">${p.title}</div>
+                        <div class="creator">by ${p.creator}</div>
+                        <a href="/pages/product/index.html?id=${p.id}" class="btn btn-primary btn-sm w-full mt-2 text-center">
+                            <i class="fas fa-eye"></i> View
+                        </a>
+                    </div>
+                </div>
+            `).join('') || `<p class="text-[#948FAD]">No products in library.</p>`;
+        }
+
+        function renderOrders() {
+            const container = document.getElementById('ordersList');
+            // Mock orders
+            const orders = [
+                { id: 'ORD-001', product: 'RPG Quest', date: '2025-01-15', total: '$14.99', status: 'Completed' },
+                { id: 'ORD-002', product: 'Anime Sprites', date: '2025-01-10', total: '$9.99', status: 'Downloaded' },
+            ];
+            container.innerHTML = orders.map(o => `
+                <div class="glass p-4 rounded-xl border border-[#241B3F]/30 flex items-center justify-between">
+                    <div>
+                        <p class="font-bold text-white">${o.product}</p>
+                        <p class="text-sm text-[#948FAD]">${o.date}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-white">${o.total}</p>
+                        <span class="badge badge-free text-xs">${o.status}</span>
+                    </div>
+                </div>
+            `).join('') || `<p class="text-[#948FAD]">No orders yet.</p>`;
+        }
+
+        function setupTabs() {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const panes = {
+                library: document.getElementById('libraryTab'),
+                orders: document.getElementById('ordersTab'),
+                settings: document.getElementById('settingsTab'),
+            };
+
+            tabs.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active from all tabs
+                    tabs.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    // Hide all panes
+                    Object.values(panes).forEach(p => p.classList.add('hidden'));
+                    // Show selected
+                    const tab = btn.dataset.tab;
+                    if (panes[tab]) panes[tab].classList.remove('hidden');
+                });
+            });
+        }
+    </script>
+
+    <!-- Add this to your main.css or inline for tab styling -->
+    <style>
+        .tab-btn {
+            padding: 8px 16px;
+            color: var(--luma-text-muted);
+            border-bottom: 2px solid transparent;
+            transition: all var(--transition-fast);
+            cursor: pointer;
+            background: none;
+            font-size: 14px;
+        }
+        .tab-btn:hover {
+            color: white;
+        }
+        .tab-btn.active {
+            color: white;
+            border-bottom-color: var(--luma-pink);
+        }
+        .tab-pane.hidden {
+            display: none;
+        }
+    </style>
+</body>
+</html>

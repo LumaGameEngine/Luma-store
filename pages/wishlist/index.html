@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wishlist — Luma Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <!-- ===================================================== -->
+    <!-- WISHLIST PAGE -->
+    <!-- ===================================================== -->
+    
+    <section class="max-w-6xl mx-auto px-6 pt-32 pb-12">
+        <h1 class="text-3xl font-bold text-white mb-8 flex items-center gap-3">
+            <i class="fas fa-heart text-[#A127FF]"></i> Your Wishlist
+        </h1>
+
+        <div id="wishlistContainer">
+            <!-- Rendered by JavaScript -->
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "/assets/js/app.js": "/assets/js/app.js"
+        }
+    }
+    </script>
+    <script type="module">
+        import { loadNavbar, loadFooter, getWishlist, getProduct, removeFromWishlist, updateWishlistBadge, addToCart, updateCartBadge } from '/assets/js/app.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadNavbar('#navbar');
+            await loadFooter('#footer');
+            renderWishlist();
+        });
+
+        function renderWishlist() {
+            const container = document.getElementById('wishlistContainer');
+            const wishIds = getWishlist();
+
+            if (wishIds.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-20 glass rounded-2xl border border-[#241B3F]/30">
+                        <i class="fas fa-heart text-6xl text-[#948FAD] mb-4"></i>
+                        <h2 class="text-2xl font-bold text-white">Your wishlist is empty</h2>
+                        <p class="text-[#948FAD] mt-2">Save your favorite products!</p>
+                        <a href="/pages/browse/index.html" class="btn btn-primary mt-6 inline-block">Browse Products</a>
+                    </div>
+                `;
+                return;
+            }
+
+            const items = wishIds.map(id => getProduct(id)).filter(Boolean);
+
+            container.innerHTML = `
+                <div class="product-grid">
+                    ${items.map(product => `
+                        <div class="product-card">
+                            <div class="thumbnail">
+                                <img src="${product.thumbnail}" alt="${product.title}" loading="lazy" />
+                                <span class="badge ${product.free ? 'badge-free' : 'badge-paid'}">
+                                    ${product.free ? 'Free' : '$' + product.price.toFixed(2)}
+                                </span>
+                                <div class="overlay">
+                                    <button onclick="addToCartFromWishlist('${product.id}')" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-cart-plus"></i> Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="info">
+                                <div class="title">${product.title}</div>
+                                <div class="creator">by ${product.creator}</div>
+                                <div class="meta">
+                                    <span><i class="fas fa-star text-yellow-500"></i> ${product.rating}</span>
+                                    <span><i class="fas fa-download"></i> ${product.downloads}</span>
+                                </div>
+                                <button onclick="removeFromWishlistAction('${product.id}')" class="text-[#948FAD] hover:text-red-500 transition-colors mt-2 text-sm">
+                                    <i class="fas fa-times"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Global helpers for inline onclick
+        window.removeFromWishlistAction = (id) => {
+            removeFromWishlist(id);
+            updateWishlistBadge();
+            renderWishlist();
+        };
+
+        window.addToCartFromWishlist = (id) => {
+            addToCart(id);
+            updateCartBadge();
+            alert('Added to cart!');
+        };
+    </script>
+</body>
+</html>

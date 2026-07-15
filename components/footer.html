@@ -1,0 +1,175 @@
+<!-- components/footer.html -->
+<footer class="footer">
+    <div class="container">
+        <!-- Brand -->
+        <div class="brand">
+            <div class="logo">
+                <span class="icon">L</span>
+                LumaStore
+            </div>
+            <p>
+                The official marketplace for the Luma Engine ecosystem.
+            </p>
+            <div class="socials">
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div>
+            <h4>Categories</h4>
+            <ul>
+                <li><a href="/pages/browse/index.html?category=games">🎮 Games</a></li>
+                <li><a href="/pages/browse/index.html?category=assets">🎨 Assets</a></li>
+                <li><a href="/pages/browse/index.html?category=plugins">🔌 Plugins</a></li>
+                <li><a href="/pages/browse/index.html?category=scripts">📜 Scripts</a></li>
+                <li><a href="/pages/browse/index.html?category=templates">🧩 Templates</a></li>
+            </ul>
+        </div>
+
+        <!-- Creators -->
+        <div>
+            <h4>For Creators</h4>
+            <ul>
+                <li><a href="/pages/creator/dashboard/index.html">Dashboard</a></li>
+                <li><a href="/pages/creator/upload/index.html">Upload</a></li>
+                <li><a href="/pages/creator/analytics/index.html">Analytics</a></li>
+                <li><a href="/pages/creator/revenue/index.html">Revenue</a></li>
+            </ul>
+        </div>
+
+        <!-- Support -->
+        <div>
+            <h4>Support</h4>
+            <ul>
+                <li><a href="/pages/support/index.html">Help Center</a></li>
+                <li><a href="/legal/terms.html">Terms of Service</a></li>
+                <li><a href="/legal/privacy.html">Privacy Policy</a></li>
+                <li><a href="/legal/refund.html">Refund Policy</a></li>
+            </ul>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="bottom">
+            <p>&copy; 2026 Luma Store. All rights reserved. Built with ❤️ by PrinceFlouz.</p>
+            <p style="margin-top:4px;font-size:12px;">
+                <a href="https://lumagameengine.github.io/Luma-website/" target="_blank" style="color:var(--luma-text-muted);">
+                    <i class="fas fa-external-link-alt"></i> Visit Luma Engine
+                </a>
+            </p>
+        </div>
+    </div>
+</footer>
+
+<!-- Inline CSS for footer-specific styles -->
+<style>
+.footer {
+    margin-top: 80px;
+    padding: 48px 24px 24px;
+    border-top: 1px solid rgba(36, 27, 63, 0.3);
+    background: rgba(11, 8, 19, 0.5);
+}
+
+.footer .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer .brand .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: white;
+}
+
+.footer .brand .logo .icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--luma-pink), var(--luma-purple));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.footer .brand p {
+    color: var(--luma-text-muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.footer .brand .socials {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.footer .brand .socials a {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: rgba(19, 15, 34, 0.6);
+    border: 1px solid rgba(36, 27, 63, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--luma-text-muted);
+    transition: all var(--transition-fast);
+}
+
+.footer .brand .socials a:hover {
+    color: white;
+    border-color: var(--luma-pink);
+    background: rgba(255, 42, 133, 0.05);
+}
+
+.footer h4 {
+    color: white;
+    font-weight: 600;
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+.footer ul {
+    list-style: none;
+}
+
+.footer ul li {
+    margin-bottom: 6px;
+}
+
+.footer ul a {
+    color: var(--luma-text-muted);
+    font-size: 14px;
+    transition: color var(--transition-fast);
+}
+
+.footer ul a:hover {
+    color: white;
+}
+
+.footer .bottom {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(36, 27, 63, 0.2);
+    padding-top: 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--luma-text-muted);
+}
+
+@media (max-width: 768px) {
+    .footer .container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+</style>
