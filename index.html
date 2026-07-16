@@ -3,65 +3,57 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Luma Store — Official Marketplace</title>
+    
+    <!-- For GitHub Pages subfolder -->
+    <base href="/Luma-store/" />
+    
+    <title>Luma Store — Home</title>
     
     <!-- Tailwind + Font Awesome -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     
-    <!-- Custom Styles -->
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    
-    <!-- Favicon (matches main site) -->
-    <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+    <!-- Your main CSS -->
+    <link rel="stylesheet" href="assets/css/main.css" />
 </head>
 <body>
 
-    <!-- ===================================================== -->
-    <!-- NAVBAR -->
-    <!-- ===================================================== -->
-    
     <div id="navbar"></div>
 
     <!-- ===================================================== -->
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <!-- ===================================================== -->
     
     <section class="hero">
         <div class="container">
-            <!-- Badge -->
             <div class="tag">
                 <span class="dot"></span>
                 Official Luma Marketplace
             </div>
             
-            <!-- Title -->
             <h1>
-                Discover<br />
+                Discover <br />
                 <span class="gradient-text">Luma</span> Products
             </h1>
             
-            <!-- Subtitle -->
             <p>
-                Games, assets, plugins, and tools — all built for the Luma Engine ecosystem.
+                Games, assets, plugins, and more — all built for the Luma Engine ecosystem.
             </p>
             
-            <!-- Search Bar -->
             <div class="search relative">
                 <i class="fas fa-search icon"></i>
                 <input type="text" id="heroSearch" class="input" placeholder="Search for products..." />
             </div>
-            
-            <!-- Category Chips -->
+
             <div class="categories">
-                <a href="/pages/browse/index.html?category=games">🎮 Games</a>
-                <a href="/pages/browse/index.html?category=assets">🎨 Assets</a>
-                <a href="/pages/browse/index.html?category=plugins">🔌 Plugins</a>
-                <a href="/pages/browse/index.html?category=scripts">📜 Scripts</a>
-                <a href="/pages/browse/index.html?category=templates">🧩 Templates</a>
-                <a href="/pages/browse/index.html?category=audio">🎵 Audio</a>
-                <a href="/pages/browse/index.html?category=shaders">✨ Shaders</a>
-                <a href="/pages/browse/index.html?category=themes">🎨 Themes</a>
+                <a href="pages/browse/index.html?category=games">🎮 Games</a>
+                <a href="pages/browse/index.html?category=assets">🎨 Assets</a>
+                <a href="pages/browse/index.html?category=plugins">🔌 Plugins</a>
+                <a href="pages/browse/index.html?category=scripts">📜 Scripts</a>
+                <a href="pages/browse/index.html?category=templates">🧩 Templates</a>
+                <a href="pages/browse/index.html?category=audio">🎵 Audio</a>
+                <a href="pages/browse/index.html?category=shaders">✨ Shaders</a>
+                <a href="pages/browse/index.html?category=themes">🎨 Themes</a>
             </div>
         </div>
     </section>
@@ -72,21 +64,18 @@
     
     <section class="max-w-7xl mx-auto px-6 py-12">
         <div class="flex items-center justify-between mb-8">
-            <h2 class="text-2xl font-bold text-white flex items-center gap-2">
-                🔥 Featured Products
-            </h2>
-            <a href="/pages/browse/index.html" class="text-sm text-[#948FAD] hover:text-white transition-all duration-300 flex items-center gap-1">
-                View all <i class="fas fa-arrow-right"></i>
+            <h2 class="text-2xl font-bold text-white">🔥 Featured Products</h2>
+            <a href="pages/browse/index.html" class="text-sm text-[#948FAD] hover:text-white transition">
+                View all <i class="fas fa-arrow-right ml-1"></i>
             </a>
         </div>
-        
         <div class="product-grid" id="featuredProducts">
-            <!-- Rendered by JavaScript -->
+            <!-- Rendered by JS -->
         </div>
     </section>
 
     <!-- ===================================================== -->
-    <!-- CTA SECTION -->
+    <!-- CTA -->
     <!-- ===================================================== -->
     
     <section class="max-w-4xl mx-auto px-6 py-16 text-center">
@@ -98,7 +87,7 @@
                 Join the Luma ecosystem and start building games, assets, and tools for the community.
             </p>
             <div class="flex flex-wrap justify-center gap-4">
-                <a href="/pages/register/index.html" class="btn btn-primary">
+                <a href="pages/register/index.html" class="btn btn-primary">
                     Get Started <i class="fas fa-arrow-right ml-2"></i>
                 </a>
                 <a href="https://lumagameengine.github.io/Luma-website/" target="_blank" class="btn btn-secondary">
@@ -108,10 +97,6 @@
         </div>
     </section>
 
-    <!-- ===================================================== -->
-    <!-- FOOTER -->
-    <!-- ===================================================== -->
-    
     <div id="footer"></div>
 
     <!-- ===================================================== -->
@@ -121,36 +106,30 @@
     <script type="importmap">
     {
         "imports": {
-            "/assets/js/app.js": "/assets/js/app.js",
-            "/firebase/config.js": "/firebase/config.js"
+            "assets/js/app.js": "assets/js/app.js",
+            "firebase/config.js": "firebase/config.js"
         }
     }
     </script>
     
-    <script type="module" src="/assets/js/app.js"></script>
+    <script type="module" src="assets/js/app.js"></script>
     
     <script type="module">
-        import { loadNavbar, loadFooter, renderFeaturedProducts, init } from '/assets/js/app.js';
+        import { loadNavbar, loadFooter, renderFeaturedProducts, init } from 'assets/js/app.js';
         
         document.addEventListener('DOMContentLoaded', async () => {
-            // Load navbar and footer
             await loadNavbar('#navbar');
             await loadFooter('#footer');
-            
-            // Initialize app (loads products)
             await init();
-            
-            // Render featured products (first 4)
             renderFeaturedProducts('#featuredProducts');
             
-            // Hero search
             const searchInput = document.getElementById('heroSearch');
             if (searchInput) {
                 searchInput.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter') {
                         const query = encodeURIComponent(e.target.value.trim());
                         if (query) {
-                            window.location.href = `/pages/search/index.html?q=${query}`;
+                            window.location.href = `pages/search/index.html?q=${query}`;
                         }
                     }
                 });
